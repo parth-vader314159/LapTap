@@ -13,4 +13,4 @@ if [ ! -x .build/testrunner/run ] || [ scripts/testrunner/main.swift -nt .build/
   swiftc -F "$FW" -Xlinker -rpath -Xlinker "$FW" -Xlinker -rpath -Xlinker /Library/Developer/CommandLineTools/Library/Developer/usr/lib \
     scripts/testrunner/main.swift -o .build/testrunner/run
 fi
-exec .build/testrunner/run "$PWD/.build/debug/LidSensePackageTests.xctest/Contents/MacOS/LidSensePackageTests" "$@"
+exec .build/testrunner/run "$PWD/.build/debug/LapTapPackageTests.xctest/Contents/MacOS/LapTapPackageTests" "$@"

@@ -24,7 +24,7 @@ The hardware's own 400 Hz output filter may differ from block averaging; this is
 
 Real taps passing the validator: 60/60 at both rates.
 
-### False positives in everyday use (REAL recordings, no intentional taps), LidSense detector, final FP/min
+### False positives in everyday use (REAL recordings, no intentional taps), LapTap detector, final FP/min
 
 | Recording | 800 Hz | 400 Hz (simulated) |
 |---|---:|---:|

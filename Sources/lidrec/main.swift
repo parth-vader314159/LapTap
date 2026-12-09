@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
-import LidSenseCore
-import LidSenseSensors
+import LapTapCore
+import LapTapSensors
 
 // lidrec — development-only sensor recorder. Captures labelled, timestamped accelerometer + gyroscope
 // streams into `.lsrec` bundles that `lidbench` replays through every detector variant.

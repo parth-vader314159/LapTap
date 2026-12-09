@@ -1,5 +1,5 @@
 import Foundation
-import LidSenseCore
+import LapTapCore
 
 // lidbench — compares detection and classification approaches on identical data.
 //
@@ -73,17 +73,17 @@ let variants: [DetectorConfig] = {
     c.name = "C: B + physics validator (170 ms)"
     c.validator = ValidatorConfig(); c.referencePreMotionGate = false
     v.append(c)
-    v.append(.lidSense)
-    var d = DetectorConfig.lidSense
-    d.name = "D: LidSense without validator"
+    v.append(.lapTap)
+    var d = DetectorConfig.lapTap
+    d.name = "D: LapTap without validator"
     d.validator = nil; d.referencePreMotionGate = true
     v.append(d)
-    var e = DetectorConfig.lidSense
-    e.name = "E: LidSense with Q80 noise floor (alternative)"
+    var e = DetectorConfig.lapTap
+    e.name = "E: LapTap with Q80 noise floor (alternative)"
     e.noiseFloor = .quantile(q: 0.8, tau: 3)
     v.append(e)
-    var f = DetectorConfig.lidSense
-    f.name = "F: LidSense + accelerometer trigger (palm-rest zones on)"
+    var f = DetectorConfig.lapTap
+    f.name = "F: LapTap + accelerometer trigger (palm-rest zones on)"
     f.accelTrigger = AccelTrigger()
     v.append(f)
     return v
@@ -134,14 +134,14 @@ case "multitap":
     let perGap = pairs.count / 4
     for ew in [0.01] { for (rf, rq) in [(0.22, 0.03), (0.25, 0.02), (0.25, 0.03), (0.28, 0.02), (0.3, 0.02)] { for ratio in [2.6, 3.0, 4.0, 1e9] {
         let lb = 0.06
-        var c = DetectorConfig.lidSense
+        var c = DetectorConfig.lapTap
         var f = FollowUpTrigger(); f.energyWindow = ew; f.lookback = lb; f.ratio = ratio; f.refractory = rf; f.rearmQuiet = rq
         c.followUp = f
         let extra = singles.map { max(0, count(c, $0) - 1) }.reduce(0, +)
         let found = (0..<4).map { g in pairs[(g * perGap)..<((g + 1) * perGap)].filter { count(c, $0) == 2 }.count }
         print("| \(Int(ew * 1000)) ms | \(Int(lb * 1000)) ms | \(ratio) re-arm \(rf)/\(rq) | \(extra)/\(singles.count) | " + found.map { "\($0)/\(perGap)" }.joined(separator: " · ") + " |")
     } } }
-    var off = DetectorConfig.lidSense
+    var off = DetectorConfig.lapTap
     print("\nWithout the follow-up trigger (current detector): " + (0..<4).map { g in "\(pairs[(g * perGap)..<((g + 1) * perGap)].filter { count(off, $0) == 2 }.count)/\(perGap)" }.joined(separator: " · "))
     off.refractory = 0.22; off.rearmQuiet = 0.02
     print("Normal trigger only, 220 ms re-arm after 20 ms quiet: " + (0..<4).map { g in "\(pairs[(g * perGap)..<((g + 1) * perGap)].filter { count(off, $0) == 2 }.count)/\(perGap)" }.joined(separator: " · "))
@@ -269,7 +269,7 @@ case "everyday":
                 guard let e = det.process(s) else { continue }
                 trig += 1
                 if InputGate(before: 0.5, after: 0.5).blocks(trigger: e.triggerTime, times: near) { nearInput += 1 }
-                if v == .lidSense, CommandLine.arguments.contains("--verbose") {
+                if v == .lapTap, CommandLine.arguments.contains("--verbose") {
                     let m = e.measures
                     print(String(format: "    t=%.2f peak %.2f °/s accel %.4f g ratio %.0f f %.1f Hz pre %.2f slow %.2f thr %.2f → %@",
                                  e.triggerTime - rec.samples[0].t, m.peakGyro, m.peakAccel, m.torqueRatio, m.effectiveFrequency, m.preMotionRatio, m.slowRotation, e.threshold, e.rejection?.rawValue ?? "ACCEPTED"))
@@ -308,7 +308,7 @@ case "detect":
             plain.append(DetectionEvaluation.run(rec, config: v))
             gated.append(DetectionEvaluation.run(rec, config: v, gate: InputGate(before: 0.3, after: min(0.15, v.post - 0.02))))
             withModel.append(DetectionEvaluation.run(rec, config: v, model: model, gate: InputGate(before: 0.3, after: min(0.15, v.post - 0.02))))
-            if v == .lidSense { allMeasures += DetectionEvaluation.measures(rec, config: v) }
+            if v == .lapTap { allMeasures += DetectionEvaluation.measures(rec, config: v) }
         }
         rows.append((v, plain, withModel, gated))
     }
@@ -342,7 +342,7 @@ case "detect":
         print("| \(v.name) | \(pct(agg(m) { $0.precision })) | \(pct(agg(m) { $0.recall })) | \(f2(agg(m) { $0.f1 })) | \(f2(agg(m) { $0.falsePositivesPerMinute })) | \(pct(Double(zc) / Double(max(ze, 1)))) | \(lostText.isEmpty ? "–" : lostText) |")
     }
 
-    print("\n### Validator measures per category (LidSense trigger, all triggers, pooled over seeds)\n")
+    print("\n### Validator measures per category (LapTap trigger, all triggers, pooled over seeds)\n")
     print("| category | n | torque ratio p5/p50 | eff. freq p50/p95 Hz | pre-motion p50/p95 | slow rotation p50/p95 °/s | peak p50 |")
     print("|---|---:|---:|---:|---:|---:|---:|")
     for c in [EventCategory.tap] + cats {
@@ -428,7 +428,7 @@ case "latency":
         for rec in recs {
             let inputs = (rec.meta.inputEvents ?? []).filter { $0.kind != .pointer }.map(\.t).sorted()
             for post in posts {
-                var c = DetectorConfig.lidSense; c.post = post; c.accelTrigger = AccelTrigger(); c.followUp = FollowUpTrigger()
+                var c = DetectorConfig.lapTap; c.post = post; c.accelTrigger = AccelTrigger(); c.followUp = FollowUpTrigger()
                 var det = StreamingDetector(config: c, sampleRate: rec.meta.gyroRate ?? 800)
                 var e = TapEngine(config: c, sampleRate: rec.meta.gyroRate ?? 800)
                 e.model = model; e.mode = .live; e.gestureMode = true; e.lidGate = false
@@ -455,7 +455,7 @@ case "early":
     print("| recording | events | pass @80 (validator+input gate) | pass early | pass early but not @80 (new false triggers) | input arriving \(Int(early * 1000))–80 ms after trigger |\n|---|---:|---:|---:|---:|---:|")
     for rec in recs {
         let inputs = (rec.meta.inputEvents ?? []).filter { $0.kind != .pointer }.map(\.t).sorted()
-        var c = DetectorConfig.lidSense; c.accelTrigger = AccelTrigger()
+        var c = DetectorConfig.lapTap; c.accelTrigger = AccelTrigger()
         var det = StreamingDetector(config: c, sampleRate: rec.meta.gyroRate ?? 800)
         var n = 0, late = 0, ear = 0, newFP = 0, lateInput = 0
         for smp in rec.samples {
@@ -576,7 +576,7 @@ case "e2e":
     let regionProfile = ConfigurationStore(root: root).loadProfiles().profiles.first { $0.gestures.calibration.map { Set($0.samples.map(\.zone)).count == 6 } ?? false }
     let model: ZoneModel? = regionProfile.flatMap { p in var o = ModelOptions(); o.post = GestureSettings.featurePost; return ZoneModel(samples: p.gestures.calibration!.samples, options: o) }
     func config(_ early: Double?) -> DetectorConfig {
-        var c = DetectorConfig.lidSense; c.early = early; c.accelTrigger = AccelTrigger(); c.followUp = FollowUpTrigger(); return c
+        var c = DetectorConfig.lapTap; c.early = early; c.accelTrigger = AccelTrigger(); c.followUp = FollowUpTrigger(); return c
     }
     func engine(_ c: DetectorConfig, model: ZoneModel?) -> TapEngine {
         var e = TapEngine(config: c); e.mode = .live; e.gestureMode = true; e.lidGate = false; e.model = model; e.bodyZones = [3, 4, 5]; return e

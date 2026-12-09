@@ -1,6 +1,6 @@
 # Notice
 
-LapTap (formerly LidSense) is **based on LidTap by Yemcube** (https://github.com/yemcube/lidtap). LidTap's research — that
+LapTap (formerly LapTap) is **based on LidTap by Yemcube** (https://github.com/yemcube/lidtap). LidTap's research — that
 MacBook lid taps can be read from the built-in IMU and told apart by zone — and its public findings shaped this
 project. LapTap is an independent implementation: no LidTap source code is included. LidTap is distributed
 under the "LidTap License" (MIT plus credit and commercial-approval clauses); if you redistribute LapTap,

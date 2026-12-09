@@ -10,9 +10,9 @@ Seeds: 5. Each scenario: 30 real test taps + 40 s of each negative category. Cal
 | A: Ref + BP2 3–40 Hz trigger | 45.7% | 100.0% | 0.63 | 0.0% | 6.56 | 170 ms | 0.007 | 45 |
 | B: A + Q80 robust noise floor (k=5) | 29.5% | 100.0% | 0.46 | 0.0% | 13.07 | 170 ms | 0.008 | 47 |
 | C: B + physics validator (170 ms) | 85.2% | 100.0% | 0.92 | 0.0% | 1.00 | 170 ms | 0.008 | 47 |
-| LidSense (BP2 3–40 Hz, EMA, validated, 80 ms) | 82.4% | 100.0% | 0.90 | 0.0% | 1.22 | 80 ms | 0.008 | 49 |
-| D: LidSense without validator | 39.3% | 100.0% | 0.56 | 0.0% | 8.44 | 80 ms | 0.008 | 47 |
-| E: LidSense with Q80 noise floor (alternative) | 78.7% | 100.0% | 0.88 | 0.0% | 1.56 | 80 ms | 0.007 | 46 |
+| LapTap (BP2 3–40 Hz, EMA, validated, 80 ms) | 82.4% | 100.0% | 0.90 | 0.0% | 1.22 | 80 ms | 0.008 | 49 |
+| D: LapTap without validator | 39.3% | 100.0% | 0.56 | 0.0% | 8.44 | 80 ms | 0.008 | 47 |
+| E: LapTap with Q80 noise floor (alternative) | 78.7% | 100.0% | 0.88 | 0.0% | 1.56 | 80 ms | 0.007 | 46 |
 
 ### False positives per minute by category (detector only)
 
@@ -22,9 +22,9 @@ Seeds: 5. Each scenario: 30 real test taps + 40 s of each negative category. Cal
 | A: Ref + BP2 3–40 Hz trigger | 0.00 | 2.07 | 35.56 | 5.04 | 6.81 | 1.48 | 0.00 |
 | B: A + Q80 robust noise floor (k=5) | 0.00 | 13.93 | 36.74 | 24.89 | 26.07 | 1.48 | 0.00 |
 | C: B + physics validator (170 ms) | 0.00 | 0.00 | 7.41 | 0.59 | 0.00 | 0.00 | 0.00 |
-| LidSense (BP2 3–40 Hz, EMA, validated, 80 ms) | 0.00 | 0.59 | 7.41 | 1.78 | 0.00 | 0.00 | 0.00 |
-| D: LidSense without validator | 0.00 | 14.52 | 36.74 | 7.11 | 6.22 | 1.48 | 0.00 |
-| E: LidSense with Q80 noise floor (alternative) | 0.00 | 0.59 | 7.41 | 4.15 | 0.30 | 0.00 | 0.00 |
+| LapTap (BP2 3–40 Hz, EMA, validated, 80 ms) | 0.00 | 0.59 | 7.41 | 1.78 | 0.00 | 0.00 | 0.00 |
+| D: LapTap without validator | 0.00 | 14.52 | 36.74 | 7.11 | 6.22 | 1.48 | 0.00 |
+| E: LapTap with Q80 noise floor (alternative) | 0.00 | 0.59 | 7.41 | 4.15 | 0.30 | 0.00 | 0.00 |
 
 ### Detector + OS input gate (keys/clicks within −300 ms…+min(150 ms, post−20 ms))
 
@@ -34,9 +34,9 @@ Seeds: 5. Each scenario: 30 real test taps + 40 s of each negative category. Cal
 | A: Ref + BP2 3–40 Hz trigger | 46.6% | 100.0% | 0.64 | 6.30 | 0.00 | 0.00 | 35.56 | 5.04 | 6.81 | 1.48 | 0.00 |
 | B: A + Q80 robust noise floor (k=5) | 32.6% | 100.0% | 0.49 | 11.33 | 0.00 | 0.00 | 36.74 | 24.89 | 26.07 | 1.48 | 0.00 |
 | C: B + physics validator (170 ms) | 85.2% | 100.0% | 0.92 | 1.00 | 0.00 | 0.00 | 7.41 | 0.59 | 0.00 | 0.00 | 0.00 |
-| LidSense (BP2 3–40 Hz, EMA, validated, 80 ms) | 83.2% | 100.0% | 0.91 | 1.15 | 0.00 | 0.00 | 7.41 | 1.78 | 0.00 | 0.00 | 0.00 |
-| D: LidSense without validator | 45.1% | 100.0% | 0.62 | 6.63 | 0.00 | 0.00 | 36.74 | 7.11 | 6.22 | 1.48 | 0.00 |
-| E: LidSense with Q80 noise floor (alternative) | 79.4% | 100.0% | 0.88 | 1.48 | 0.00 | 0.00 | 7.41 | 4.15 | 0.30 | 0.00 | 0.00 |
+| LapTap (BP2 3–40 Hz, EMA, validated, 80 ms) | 83.2% | 100.0% | 0.91 | 1.15 | 0.00 | 0.00 | 7.41 | 1.78 | 0.00 | 0.00 | 0.00 |
+| D: LapTap without validator | 45.1% | 100.0% | 0.62 | 6.63 | 0.00 | 0.00 | 36.74 | 7.11 | 6.22 | 1.48 | 0.00 |
+| E: LapTap with Q80 noise floor (alternative) | 79.4% | 100.0% | 0.88 | 1.48 | 0.00 | 0.00 | 7.41 | 4.15 | 0.30 | 0.00 | 0.00 |
 
 ### Full pipeline (detector + input gate + zone model with confidence/novelty rejection)
 
@@ -46,11 +46,11 @@ Seeds: 5. Each scenario: 30 real test taps + 40 s of each negative category. Cal
 | A: Ref + BP2 3–40 Hz trigger | 100.0% | 96.7% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5 |
 | B: A + Q80 robust noise floor (k=5) | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
 | C: B + physics validator (170 ms) | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
-| LidSense (BP2 3–40 Hz, EMA, validated, 80 ms) | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
-| D: LidSense without validator | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
-| E: LidSense with Q80 noise floor (alternative) | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
+| LapTap (BP2 3–40 Hz, EMA, validated, 80 ms) | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
+| D: LapTap without validator | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
+| E: LapTap with Q80 noise floor (alternative) | 100.0% | 96.0% | 0.98 | 0.00 | 99.3% | Unfamiliar tap 5, Not sure which zone 1 |
 
-### Validator measures per category (LidSense trigger, all triggers, pooled over seeds)
+### Validator measures per category (LapTap trigger, all triggers, pooled over seeds)
 
 | category | n | torque ratio p5/p50 | eff. freq p50/p95 Hz | pre-motion p50/p95 | slow rotation p50/p95 °/s | peak p50 |
 |---|---:|---:|---:|---:|---:|---:|

@@ -12,26 +12,26 @@ let testLink: [LinkerSetting] = usesCLT ? [.unsafeFlags(["-F", cltFrameworks, "-
                                                          "-Xlinker", "-rpath", "-Xlinker", "/Library/Developer/CommandLineTools/Library/Developer/usr/lib"])] : []
 
 let package = Package(
-    name: "LidSense",
+    name: "LapTap",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "LidSenseCore", targets: ["LidSenseCore"]),
-        .executable(name: "LidSense", targets: ["LidSenseApp"]),
+        .library(name: "LapTapCore", targets: ["LapTapCore"]),
+        .executable(name: "LapTap", targets: ["LapTapApp"]),
         .executable(name: "lidbench", targets: ["lidbench"]),
         .executable(name: "lidrec", targets: ["lidrec"]),
     ],
     targets: [
         // Pure Swift: DSP, detection, features, classification, calibration, configuration.
         // No AppKit, no IOKit — runs identically live, in replay, in the benchmark and in tests.
-        .target(name: "LidSenseCore"),
+        .target(name: "LapTapCore"),
         // IOKit HID motion sensor + lid angle + OS input monitor.
-        .target(name: "LidSenseSensors", dependencies: ["LidSenseCore"]),
+        .target(name: "LapTapSensors", dependencies: ["LapTapCore"]),
         // Action execution — knows nothing about detection.
-        .target(name: "LidSenseActions", dependencies: ["LidSenseCore"]),
-        .executableTarget(name: "LidSenseApp", dependencies: ["LidSenseCore", "LidSenseSensors", "LidSenseActions"]),
-        .executableTarget(name: "lidbench", dependencies: ["LidSenseCore"]),
-        .executableTarget(name: "lidrec", dependencies: ["LidSenseCore", "LidSenseSensors"]),
-        .testTarget(name: "LidSenseCoreTests", dependencies: ["LidSenseCore", "LidSenseActions"],
+        .target(name: "LapTapActions", dependencies: ["LapTapCore"]),
+        .executableTarget(name: "LapTapApp", dependencies: ["LapTapCore", "LapTapSensors", "LapTapActions"]),
+        .executableTarget(name: "lidbench", dependencies: ["LapTapCore"]),
+        .executableTarget(name: "lidrec", dependencies: ["LapTapCore", "LapTapSensors"]),
+        .testTarget(name: "LapTapCoreTests", dependencies: ["LapTapCore", "LapTapActions"],
                     resources: [.copy("Fixtures")], swiftSettings: testSwift, linkerSettings: testLink),
     ]
 )

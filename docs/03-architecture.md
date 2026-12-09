@@ -1,11 +1,11 @@
 # Architecture
 
 ```
-┌──────────────────────── LidSense.app (SwiftUI + AppKit, main actor) ────────────────────────┐
+┌──────────────────────── LapTap.app (SwiftUI + AppKit, main actor) ────────────────────────┐
 │ MenuBarExtra · main window (NavigationSplitView) · onboarding · feedback HUD                 │
 │                         AppModel (@Observable) — the only owner of state                     │
-│   settings / profiles ──► ConfigurationStore (JSON, ~/Library/Application Support/LidSense)  │
-│   outcomes ──► ActionExecuting (LidSenseActions)        calibration ──► CalibrationSession   │
+│   settings / profiles ──► ConfigurationStore (JSON, ~/Library/Application Support/LapTap)  │
+│   outcomes ──► ActionExecuting (LapTapActions)        calibration ──► CalibrationSession   │
 └───────────────▲──────────────────────────────────────────────────────────────┬───────────────┘
                 │ TapOutcome (rare, Task @MainActor)                         configure(…)
 ┌───────────────┴──────────────── SensorPipeline (sensor thread) ──────────────▼───────────────┐
@@ -17,10 +17,10 @@
 
 | target | depends on | contents | platform APIs |
 |---|---|---|---|
-| `LidSenseCore` | — | DSP, detector, validator, input gate, features, classifiers, zone model, calibration state machine, adaptive learning, profiles/settings, persistence, recordings, simulator, evaluation | Foundation only |
-| `LidSenseSensors` | Core | `MotionSensor` (IMU + lid angle), `HardwareReport`, `InputMonitor`, `Permissions` | IOKit, CoreGraphics |
-| `LidSenseActions` | Core | `ActionExecuting`, `SystemActionExecutor`, `RecordingExecutor` | AppKit, CoreAudio |
-| `LidSenseApp` | all | app, UI | SwiftUI, AppKit, ServiceManagement |
+| `LapTapCore` | — | DSP, detector, validator, input gate, features, classifiers, zone model, calibration state machine, adaptive learning, profiles/settings, persistence, recordings, simulator, evaluation | Foundation only |
+| `LapTapSensors` | Core | `MotionSensor` (IMU + lid angle), `HardwareReport`, `InputMonitor`, `Permissions` | IOKit, CoreGraphics |
+| `LapTapActions` | Core | `ActionExecuting`, `SystemActionExecutor`, `RecordingExecutor` | AppKit, CoreAudio |
+| `LapTapApp` | all | app, UI | SwiftUI, AppKit, ServiceManagement |
 | `lidrec` | Core, Sensors | records labelled `.lsrec` data on hardware | |
 | `lidbench` | Core | benchmarks on identical data | |
 
@@ -100,7 +100,7 @@ leave-one-out accuracy on the user's own calibration taps does not drop. Runs of
 
 ## Persistence & privacy
 
-`~/Library/Application Support/LidSense/`: `settings.json`, `profiles/<uuid>.json`,
+`~/Library/Application Support/LapTap/`: `settings.json`, `profiles/<uuid>.json`,
 `pending-calibration.json`. Atomic writes, files 0600, folders 0700. Unreadable profiles are moved aside
 (`.unreadable`) and reported, never silently overwritten. Missing settings keys decode as defaults, so older
 files keep working. No network code, no telemetry, no accounts.

@@ -1,6 +1,6 @@
 # LapTap
 
-*Formerly LidSense. The source modules and command-line tools keep the old name (`swift run LidSense`), and so do the bundle identifier and settings folder, so an existing setup carries over.*
+*Formerly LidSense. On first launch LapTap moves settings and calibrations from the old `~/Library/Application Support/LidSense` folder to `~/Library/Application Support/LapTap`. The bundle identifier is now `app.laptap.LapTap`, so macOS asks for Input Monitoring permission once more.*
 
 Tap your MacBook to take a screenshot, switch desktops, change volume, toggle Wi-Fi, open a file or website and
 more. A native macOS menu-bar app that reads the MacBook's built-in motion sensor and recognises light fingertip
@@ -10,13 +10,11 @@ and the strip above the function keys (single, double or triple taps).
 *Based on LidTap by Yemcube* — an independent redesign; no LidTap code is included. See
 [docs/01-reference-assessment.md](docs/01-reference-assessment.md) and [NOTICE.md](NOTICE.md).
 
-![Overview](docs/screenshots/window-overview.png)
-![Taps & Actions](docs/screenshots/window-zones.png)
+![Overview](docs/screenshots/overview.webp)
+![Taps & Actions](docs/screenshots/taps-and-actions.webp)
+![How to Tap](docs/screenshots/how-to-tap.webp)
 
-> Screenshots are rendered by `swift run LidSense --snapshot`. The profile is shown untaught: there are no real
-> recordings of side-edge or base taps to calibrate it from, and no made-up numbers are shown. Offscreen rendering
-> can't capture Liquid Glass, so snapshots show a flat stand-in for it, and a neutral gradient instead of a
-> desktop picture.
+> Screenshots of the running app (Overview, Taps & Actions, How to Tap).
 
 ## What's in it
 
@@ -92,7 +90,7 @@ Run without building a bundle (developer use):
 swift run -c release LapTap
 ```
 
-Useful environment variables: `LIDSENSE_DATA_DIR=/path` uses another data folder; `LIDSENSE_LOG=1` prints
+Useful environment variables: `LAPTAP_DATA_DIR=/path` uses another data folder; `LAPTAP_LOG=1` prints
 sensor state and every tap decision to stderr.
 
 ## Permissions
@@ -233,7 +231,7 @@ swift run -c release lidbench everyday data/recordings/*.lsrec
 ```
 
 ```bash
-swift run -c release LapTap --snapshot docs/screenshots
+swift run -c release LapTap --snapshot <folder>   # renders every screen offscreen, for checking layouts
 ```
 
 Docs: [assessment of the reference](docs/01-reference-assessment.md) ·

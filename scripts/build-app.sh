@@ -11,8 +11,8 @@ VERSION="1.0.0"
 BUILD_NUMBER="$(date +%Y%m%d%H%M)"
 
 echo "› Building release binary"
-swift build -c release --product LidSense
-BIN="$(swift build -c release --show-bin-path)/LidSense"
+swift build -c release --product LapTap
+BIN="$(swift build -c release --show-bin-path)/LapTap"
 
 echo "› Making icon"
 mkdir -p "$OUT/tmp/AppIcon.iconset"
@@ -35,8 +35,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
     <key>CFBundleName</key><string>LapTap</string>
     <key>CFBundleDisplayName</key><string>LapTap</string>
-    <!-- Kept from the LidSense name so existing settings and permissions carry over. -->
-    <key>CFBundleIdentifier</key><string>app.lidsense.LidSense</string>
+    <key>CFBundleIdentifier</key><string>app.laptap.LapTap</string>
     <key>CFBundleExecutable</key><string>LapTap</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
