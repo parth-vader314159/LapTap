@@ -16,6 +16,12 @@ and the strip above the function keys (single, double or triple taps).
 
 > Screenshots of the running app (Overview, Taps & Actions, How to Tap).
 
+## Download
+
+Get **LapTap-1.0.0-macOS.zip** from [Releases](https://github.com/parth-vader314159/LapTap/releases/latest), unzip it and
+move LapTap.app to Applications. It needs a MacBook with Apple silicon and macOS 14 or later. The build isn't notarized:
+on first launch, open **System Settings → Privacy & Security** and click **Open Anyway**.
+
 ## What's in it
 
 - **Six tap places**: the display frame's top, left and right edges, the left and right palm rests, and the
